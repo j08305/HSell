@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한라산업개발 매각 건 요약 보고서 (A4)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    /* Reset & Base */
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f8f9fa;
+      --color-border-tertiary: #e9ecef;
+      --color-text-primary: #212529;
+      --color-text-secondary: #495057;
+      --color-text-tertiary: #868e96;
+      --border-radius-md: 6px;
+      --border-radius-lg: 10px;
+      --font-sans: 'Noto Sans KR', sans-serif;
+      --brand-blue: #185FA5;
+      --brand-light-blue: #E6F1FB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+      color: var(--color-text-primary);
+      line-height: 1.35;
+    }
+
+    /* A4 Paper setup */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 12mm 18mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+        display: block;
+      }
+
+      .a4-paper {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 12mm 18mm;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+
+    /* Header */
+    .doc-header {
+      border-bottom: 3px solid var(--brand-blue);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .doc-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-meta {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    /* Layout */
+    .section {
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 6px;
+      border-left: 4px solid var(--brand-blue);
+    }
+
+    .section-title i {
+      font-size: 18px;
+    }
+
+    /* Cards & Boxes */
+    .card {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      padding: 10px 14px;
+    }
+
+    .highlight-box {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      padding: 10px 14px;
+      border-left: 4px solid #adb5bd;
+      margin-bottom: 12px;
+    }
+
+    /* Grid & Stats */
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--brand-light-blue);
+      border-radius: var(--border-radius-md);
+      padding: 10px 12px;
+      text-align: center;
+      border: 1px solid #d0e3f5;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--brand-blue);
+      margin-top: 4px;
+      opacity: 0.8;
+      font-weight: 500;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    th {
+      font-weight: 700;
+      color: #fff;
+      background: var(--brand-blue);
+      padding: 6px 4px;
+      border: 1px solid #0d467e;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 6px 4px;
+      border: 1px solid var(--color-border-tertiary);
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fcfcfc;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .badge-blue {
+      background: #E6F1FB;
+      color: #185FA5;
+      border: 1px solid #b9d7f4;
+    }
+
+    .badge-green {
+      background: #EAF3DE;
+      color: #3B6D11;
+      border: 1px solid #cbe4b2;
+    }
+
+    .badge-amber {
+      background: #FAEEDA;
+      color: #854F0B;
+      border: 1px solid #ebd3a7;
+    }
+
+    .badge-gray {
+      background: #F1EFE8;
+      color: #5F5E5A;
+      border: 1px solid #d9d6ce;
+    }
+
+    .badge-purple {
+      background: #EEEDFE;
+      color: #3C3489;
+      border: 1px solid #d2cfff;
+    }
+
+    /* 2 Column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .two-col>div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .two-col>div>.card {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    /* Info Rows */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--color-border-tertiary);
+      font-size: 12px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+
+    .info-val {
+      font-weight: 700;
+      color: var(--color-text-primary);
+      text-align: right;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 4px;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 10px;
+      position: relative;
+    }
+
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dee2e6;
+      flex-shrink: 0;
+      margin-top: 4px;
+      z-index: 1;
+      border: 2px solid #fff;
+    }
+
+    .tl-dot.done {
+      background: var(--brand-blue);
+    }
+
+    .tl-dot.future {
+      background: #EF9F27;
+    }
+
+    .tl-line {
+      width: 2px;
+      background: #e9ecef;
+      flex: 1;
+      min-height: 24px;
+      margin-top: -4px;
+      margin-bottom: -2px;
+      z-index: 0;
+    }
+
+    .tl-item:last-child .tl-line {
+      display: none;
+    }
+
+    .tl-content {
+      padding-bottom: 8px;
+      flex: 1;
+    }
+
+    .tl-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      margin-bottom: 2px;
+    }
+
+    .tl-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .tl-sub {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* Plan Boxes */
+    .plan-box {
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-radius: var(--border-radius-md);
+      margin-bottom: 6px;
+      border: 1px solid #e9ecef;
+      align-items: center;
+    }
+
+    .plan-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .plan-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .plan-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* Footer / Bullet List */
+    ul.bullet-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    ul.bullet-list li {
+      font-size: 12px;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    ul.bullet-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--brand-blue);
+      font-weight: bold;
+    }
+
+    ul.bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .req-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .req-item i {
+      font-size: 15px;
+      color: var(--brand-blue);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="a4-paper">
+
+    <div style="margin-bottom: 12px;">
+      <span
+        style="display: inline-block; padding: 4px 12px; border: 1.5px solid #d92a2a; color: #d92a2a; background-color: #fff5f5; border-radius: 6px; font-size: 13px; font-weight: 700;">대외비(2등급)</span>
+    </div>
+
+    <!-- Header -->
+    <div class="doc-header">
+      <div class="doc-title">
+        <i class="ti ti-file-report" style="color: var(--brand-blue); font-size: 28px;"></i>
+        한라산업개발 운영사업소 매각 건 요약 보고서
+      </div>
+      <div class="doc-meta" style="padding-bottom: 4px;">
+        작성일: 26.05.29.
+      </div>
+    </div>
+
+    <!-- Expanded Stats Boxes -->
+    <div class="grid3" style="margin-bottom: 14px; gap: 12px;">
+      <div class="stat"
+        style="padding: 12px 12px; border-radius: 8px; border: 1px solid #b9d7f4; box-shadow: 0 4px 12px rgba(24, 95, 165, 0.08);">
+        <div class="stat-label" style="font-size:12px; margin-bottom:4px;">매각 대상 사업소</div>
+        <div class="stat-value" style="font-size:24px;">6<span
+            style="font-size:14px; opacity:0.8; margin-left:2px;">개소</span></div>
+        <div class="stat-sub" style="font-size:11px; margin-top:4px;">현재 3 + 미정 3</div>
+      </div>
+      <div class="stat"
+        style="padding: 12px 12px; border-radius: 8px; border: 1px solid #b9d7f4; box-shadow: 0 4px 12px rgba(24, 95, 165, 0.08);">
+        <div class="stat-label" style="font-size:12px; margin-bottom:4px;">당사 소각 실적 (비교)</div>
+        <div class="stat-value" style="font-size:24px;">900<span
+            style="font-size:14px; opacity:0.8; margin-left:2px;">t↑</span></div>
+        <div class="stat-sub" style="font-size:11px; margin-top:4px;">리뉴어스 자체 실적 100t 이하</div>
+      </div>
+      <div class="stat"
+        style="padding: 12px 12px; border-radius: 8px; border: 1px solid #b9d7f4; box-shadow: 0 4px 12px rgba(24, 95, 165, 0.08);">
+        <div class="stat-label" style="font-size:12px; margin-bottom:4px;">다음 협의 일정</div>
+        <div class="stat-value" style="font-size:24px;">6/1~5</div>
+        <div class="stat-sub" style="font-size:11px; margin-top:4px;">제시 금액 타당성 평가</div>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="section">
+      <div class="section-title"><i class="ti ti-map-pin"></i> 대상 운영사업소 현황</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 15%;">구분</th>
+            <th style="width: 25%;">발주처</th>
+            <th style="width: 20%;">운영 기간</th>
+            <th style="width: 15%;">가격 산정</th>
+            <th style="width: 15%;">사업 방식</th>
+            <th style="width: 10%;">상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;">울산소각</td>
+            <td>울산그린/지에스건설</td>
+            <td>~ 2027.10.14.</td>
+            <td><span class="badge badge-gray">제시 中</span></td>
+            <td><span class="badge badge-blue">BTO</span></td>
+            <td><span class="badge badge-green">매각 대상</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">온산바이오</td>
+            <td>울산광역시</td>
+            <td>~ 2027.12.31.</td>
+            <td><span class="badge badge-gray">제시 中</span></td>
+            <td><span class="badge badge-purple">재정사업</span></td>
+            <td><span class="badge badge-green">매각 대상</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; border-bottom: 2px solid #868e96;">원주바이오</td>
+            <td style="border-bottom: 2px solid #868e96;">강원바이오에너지</td>
+            <td style="border-bottom: 2px solid #868e96;">~ 2034.12.31.</td>
+            <td style="border-bottom: 2px solid #868e96;"><span class="badge badge-gray">제시 中</span></td>
+            <td style="border-bottom: 2px solid #868e96;"><span class="badge badge-blue">BTO</span></td>
+            <td style="border-bottom: 2px solid #868e96;"><span class="badge badge-green">매각 대상</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">성남소각</td>
+            <td>-</td>
+            <td>시공 중</td>
+            <td>-</td>
+            <td><span class="badge badge-blue">BTO(20년)</span></td>
+            <td><span class="badge badge-amber">향후 협의</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">서산소각</td>
+            <td>-</td>
+            <td>~ 2028.10.31.</td>
+            <td>-</td>
+            <td><span class="badge badge-gray">의무운전 中(3년)</span></td>
+            <td><span class="badge badge-amber">향후 협의</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">수원소각</td>
+            <td>-</td>
+            <td>실시설계 중</td>
+            <td>-</td>
+            <td><span class="badge badge-gray">의무운전 有(3년)</span></td>
+            <td><span class="badge badge-amber">향후 협의</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2 Column Section -->
+    <div class="two-col">
+      <!-- Left Col -->
+      <div>
+        <div class="section-title"><i class="ti ti-building"></i> 매수의향자 프로필</div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div
+              style="width:40px;height:40px;border-radius:6px;background:var(--brand-blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0">
+              RE</div>
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--color-text-primary)">리뉴어스(주)</div>
+              <div style="font-size:12px;color:var(--color-text-secondary)">대표이사: 김정택</div>
+            </div>
+          </div>
+          <div class="info-row"><span class="info-label">SK그룹 편입</span><span class="info-val">2020년</span></div>
+          <div class="info-row"><span class="info-label">사모펀드 100% 인수</span><span class="info-val">2025년</span></div>
+          <div class="info-row"><span class="info-label">영업권 규모</span><span class="info-val">4,000억원 수준</span></div>
+          <div class="info-row"><span class="info-label">주력 사업</span><span class="info-val">수처리 분야</span></div>
+          <div
+            style="margin-top: 10px; font-size:11px; color:var(--color-text-secondary); background: #f8f9fa; padding: 6px; border-radius: 4px;">
+            <i class="ti ti-alert-triangle" style="color:#EF9F27; font-size: 14px; vertical-align:-2px;"></i>
+            <strong>인수 목적:</strong> 소각장 운영 실적 확보 (자체 실적 부족 극복)
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Col -->
+      <div>
+        <div class="section-title"><i class="ti ti-clock"></i> 주요 협의 타임라인</div>
+        <div class="card">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot done"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-content">
+                <div class="tl-date">4/29</div>
+                <div class="tl-text">최초 미팅</div>
+                <div class="tl-sub">비밀유지협약(NDA) 체결 및 요청자료 제공</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot done"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-content">
+                <div class="tl-date">5/21-5/27</div>
+                <div class="tl-text">2차 미팅 및 협의 일정 전달</div>
+                <div class="tl-sub">당사 본사 진행</div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot future"></div>
+              </div>
+              <div class="tl-content" style="padding-bottom: 0;">
+                <div class="tl-date" style="color:#854F0B">6/1–6/5 (예정)</div>
+                <div class="tl-text" style="color:#854F0B;">제시 금액 검토 및 협의</div>
+                <div class="tl-sub"><span
+                    style="background: #FFE066; color: #212529; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block;">공식근거자료
+                    요청 및 타당성 평가</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sections -->
+    <div class="two-col" style="grid-template-columns: 1fr 1fr;">
+      <div>
+        <div class="section-title"><i class="ti ti-files"></i> 리뉴어스측 요청자료</div>
+        <div class="card" style="background: #f8f9fa;">
+          <div style="margin-bottom: 10px;">
+            <span class="req-item"><i class="ti ti-file-analytics"></i>분할 재무제표</span>
+            <span class="req-item"><i class="ti ti-chart-bar"></i>손익계산서 (3년)</span>
+            <span class="req-item"><i class="ti ti-users"></i>분할인력 명세</span>
+          </div>
+          <div
+            style="font-size:11.5px; color:var(--color-text-secondary); line-height: 1.5; padding: 8px; border: 1px dashed #ced4da; border-radius: 4px; background: white;">
+            <i class="ti ti-alert-triangle" style="color:#EF9F27; font-size: 14px; vertical-align:-2px;"></i>
+            <strong>확인사항:</strong> 시공 분야 자료가 일부 포함되어 있었으나, 리뉴어스(주)의 관심 대상은 <strong>운영 분야에 한정</strong>됨을 확인
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="ti ti-target"></i> 금액 평가 기준 / 매각 방안 <span style="margin-left:auto; font-size: 10.5px; background: #fff5f5; color: #e03131; border: 1px solid #ffc9c9; padding: 2px 6px; border-radius: 4px; display: flex; align-items: center; gap: 3px; font-weight: 700;"><i class="ti ti-alert-circle" style="font-size: 13px;"></i>중요 쟁점</span></div>
+        <div class="card">
+          <div
+            style="display:flex; justify-content: center; gap:6px; align-items:center; margin-bottom: 12px; font-size: 11px; background: #ffffff; padding: 8px 6px; border-radius: 6px; font-weight: 700; border: 2px solid var(--brand-blue); box-shadow: 0 2px 6px rgba(24, 95, 165, 0.15); white-space: nowrap; letter-spacing: -0.3px;">
+            <span style="color:#185FA5">해당 사업 종결수익</span>
+            <span style="color:#adb5bd; font-size:13px;">+</span>
+            <span style="color:#3B6D11">실적 양도 기대이익</span>
+            <span style="color:#adb5bd; font-size:13px;">+</span>
+            <span style="color:#3C3489">프리미엄</span>
+          </div>
+
+          <div class="plan-box" style="padding: 6px 10px; margin-bottom: 6px;">
+            <div class="plan-num" style="width:auto; padding: 0 8px; height:20px; font-size:11px; border-radius: 10px;">
+              1안</div>
+            <div>
+              <div class="plan-label" style="font-size:12px;">운영사업 부문 별도 사업양수도</div>
+            </div>
+          </div>
+          <div class="plan-box" style="padding: 6px 10px; margin-bottom: 0;">
+            <div class="plan-num" style="width:auto; padding: 0 8px; height:20px; font-size:11px; border-radius: 10px;">
+              2안</div>
+            <div>
+              <div class="plan-label" style="font-size:12px;">운영사업 부문 물적분할 후 지분 매각</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Notes -->
+    <div class="section" style="margin-bottom: 0;">
+      <div class="section-title"><i class="ti ti-note"></i> 기타 사항</div>
+      <div class="card" style="background: #fff; border-left: 3px solid #ced4da;">
+        <ul class="bullet-list">
+          <li>운영사업실 <strong>임해중 전무</strong>, 울산소각운영사업소 <strong>김인수 상무</strong> 경력증명서 요청</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>
